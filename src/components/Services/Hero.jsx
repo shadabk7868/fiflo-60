@@ -44,7 +44,7 @@ html, body {
 }
 
 .left h2 {
-  font-size: 64px;
+  font-size: 48px;
   font-weight: 800;
 }
 
@@ -95,7 +95,7 @@ html, body {
 }
 
 .uiux-left h2 {
-  font-size: 56px;
+  font-size: 48px;
   font-weight: 800;
 }
 
@@ -133,7 +133,7 @@ html, body {
 }
 
 .dev-left h1 {
-  font-size: 64px;
+  font-size: 48px;
   font-weight: 700;
   margin-bottom: 20px;
 }
@@ -176,8 +176,8 @@ html, body {
 }
 
 .dm-left h1 {
-  font-size: 64px;
-  font-weight: 700;
+  font-size: 49px;
+  font-weight: 800;
   margin-bottom: 20px;
 }
 

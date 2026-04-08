@@ -78,10 +78,11 @@ export default function ServiceHero() {
         }
 
         .question img {
-          width: 70px;
+          width: 170px;
+          height: 200px;
           opacity: 0.85;
           position: absolute;
-          right: 20px;
+          right: 55px;
           bottom: 5px;
         }
 

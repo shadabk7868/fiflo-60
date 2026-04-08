@@ -79,13 +79,25 @@ export default function Faq() {
         }
 
         .faq-answer {
-          margin-top: 16px;
-          font-size: 15px;
-          line-height: 1.7;
-          color: #bdbdbd;
-          max-width: 95%;
-        }
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #bdbdbd;
+  max-width: 95%;
 
+  animation: smoothOpen 0.3s ease;
+}
+
+@keyframes smoothOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
         @media (max-width: 900px) {
           .faq-section {
             padding: 80px 24px;

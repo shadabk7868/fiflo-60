@@ -26,7 +26,7 @@ function App() {
         <Route path="/career" element={<ServicesPageCareer />} />
         <Route path="/blogs" element={<ServicesPageBlogs />} />
         <Route path="/contact" element={<ServicesPageContact />} />
-      </Routes>
+      </Routes> 
     </>
   );
 }

@@ -1,6 +1,41 @@
-import React from "react";
+import React, { useState } from "react";
 
 export default function Testimonial() {
+  const [index, setIndex] = useState(1);
+
+  const testimonials = [
+    {
+      img: "https://i.pravatar.cc/150?img=32",
+      title: "SPV Mortgages",
+      text: "I’ve been working with Fifilo Design Studio for almost 5 years. They’ve delivered consistently on time and budget.",
+      author: "Jonathan Veers",
+    },
+    {
+      img: "Julien-chbib.jpg",
+      title: "Saulino Group",
+      text: "Fifilo Designs delivered the project against a tight schedule with great design and development.",
+      author: "Marc Saulino",
+    },
+    {
+      img: "bob_coper.png",
+      title: "JW pepper&son .inc",
+      text: "One of the best UI UX teams I have worked with. Strong problem solving and UX depth.",
+      author: "Chief Innovation Officer",
+    },
+  ];
+
+  const prev = () => {
+    setIndex((prev) =>
+      prev === 0 ? testimonials.length - 1 : prev - 1
+    );
+  };
+
+  const next = () => {
+    setIndex((prev) =>
+      prev === testimonials.length - 1 ? 0 : prev + 1
+    );
+  };
+
   return (
     <>
       <style>{`
@@ -8,13 +43,14 @@ export default function Testimonial() {
           margin: 0;
           padding: 0;
           box-sizing: border-box;
-          font-family: "Inter", system-ui, sans-serif;
+          font-family: "Inter", sans-serif;
         }
 
         .testimonial-section {
           width: 100%;
           background: #f7f7f7;
-          padding: 120px 140px;
+          padding: 120px 0;
+          overflow: hidden;
         }
 
         .testimonial-head {
@@ -23,37 +59,58 @@ export default function Testimonial() {
         }
 
         .testimonial-head span {
-          display: block;
-          font-size: 14px;
+          font-size: 16px;
           color: #8a8a8a;
-          margin-bottom: 10px;
         }
 
         .testimonial-head h2 {
           font-size: 42px;
           font-weight: 700;
-          color: #000;
         }
 
         .testimonial-head h2 b {
           color: #f5b301;
         }
 
-        /* CARD */
+        /* SLIDER */
+        .testimonial-wrapper {
+          width: 100%;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .slider-track {
+          display: flex;
+          transition: transform 0.6s ease;
+        }
+
         .testimonial-card {
-          max-width: 1100px;
-          margin: auto;
-          background: #ffffff;
+          min-width: 720px;
+          height:300px; 
+          margin: 0 20px;
+          background: #fff;
           border-radius: 16px;
-          padding: 48px 56px;
+          padding: 40px;
           box-shadow: 0 20px 60px rgba(0,0,0,0.08);
           border-bottom: 3px solid #f5b301;
-          position: relative;
+          transition: all 0.4s ease;
+          opacity: 0.4;
+          transform: scale(0.9);
+        }
+
+        .testimonial-card.active {
+          opacity: 1;
+          transform: scale(1);
+        }
+
+        .testimonial-card.side {
+          opacity: 0.6;
+          transform: scale(0.93);
         }
 
         .testimonial-top {
           display: flex;
-          gap: 28px;
+          gap: 20px;
           align-items: flex-start;
         }
 
@@ -62,37 +119,32 @@ export default function Testimonial() {
           height: 80px;
           border-radius: 50%;
           overflow: hidden;
-          flex-shrink: 0;
         }
 
         .testimonial-img img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          filter: grayscale(100%);
         }
 
         .testimonial-content h4 {
           font-size: 18px;
-          font-weight: 700;
-          color: #000;
-          margin-bottom: 14px;
+          margin-bottom: 10px;
         }
 
         .testimonial-content p {
-          font-size: 16px;
-          line-height: 1.8;
-          color: #6f6f6f;
-          max-width: 850px;
+          font-size: 17px;
+          color: #666;
+          line-height: 1.6;
         }
 
         .testimonial-author {
-          margin-top: 24px;
+          margin-top: 12px;
           font-size: 14px;
-          color: #9a9a9a;
+          color: #999;
         }
 
-        /* NAV BUTTONS */
+        /* NAV */
         .testimonial-nav {
           margin-top: 50px;
           display: flex;
@@ -110,75 +162,64 @@ export default function Testimonial() {
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          font-size: 20px;
-          transition: 0.3s;
         }
 
         .nav-btn:hover {
           background: #f5b301;
           color: #000;
         }
-
-        @media (max-width: 900px) {
-          .testimonial-section {
-            padding: 80px 24px;
-          }
-
-          .testimonial-card {
-            padding: 32px;
-          }
-
-          .testimonial-head h2 {
-            font-size: 32px;
-          }
-
-          .testimonial-top {
-            flex-direction: column;
-          }
-        }
       `}</style>
 
       <section className="testimonial-section">
-        {/* HEADER */}
         <div className="testimonial-head">
           <span>Testimonials</span>
           <h2>
-            Reviews from our <b>Satisfied Customers</b>
+            Reviews from our <br /> <b>Satisfied Customers</b>
           </h2>
         </div>
 
-        {/* CARD */}
-        <div className="testimonial-card">
-          <div className="testimonial-top">
-            <div className="testimonial-img">
-              <img
-                src="https://i.pravatar.cc/150?img=32"
-                alt="Jonathan Veers"
-              />
-            </div>
+        {/* SLIDER */}
+        <div className="testimonial-wrapper">
+          <div
+            className="slider-track"
+            style={{
+              transform: `translateX(calc(-${index} * 760px + 50% - 360px))`,
+            }}
+          >
+            {testimonials.map((item, i) => {
+              let cls = "testimonial-card";
 
-            <div className="testimonial-content">
-              <h4>SPV Mortgages</h4>
-              <p>
-                I’ve been working with Fifilo Design Studio for almost 5 years.
-                During that time I’ve provided many complex projects for the
-                team to work on, which they’ve executed with the utmost
-                professionalism, and have delivered consistently on time and
-                budget. I would not hesitate to recommend their services to
-                others.
-              </p>
+              if (i === index) cls += " active";
+              else if (
+                i === (index - 1 + testimonials.length) % testimonials.length ||
+                i === (index + 1) % testimonials.length
+              ) cls += " side";
 
-              <div className="testimonial-author">
-                Jonathan Veers Principle
-              </div>
-            </div>
+              return (
+                <div key={i} className={cls}>
+                  <div className="testimonial-top">
+                    <div className="testimonial-img">
+                      <img src={item.img} alt="user" />
+                    </div>
+
+                    <div className="testimonial-content">
+                      <h4>{item.title}</h4>
+                      <p>{item.text}</p>
+                      <div className="testimonial-author">
+                        {item.author}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* NAVIGATION */}
+        {/* NAV */}
         <div className="testimonial-nav">
-          <div className="nav-btn">‹</div>
-          <div className="nav-btn">›</div>
+          <div className="nav-btn" onClick={prev}>‹</div>
+          <div className="nav-btn" onClick={next}>›</div>
         </div>
       </section>
     </>
